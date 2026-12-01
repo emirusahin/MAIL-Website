@@ -9,16 +9,24 @@
   },
   {
     "clickable": true,
-    "title": "Age of Acquisition",
+    "title": "AI for Alzheimer's Disease",
     "date": "In Progress",
-    "image": "/images/projects/aoa.png",
+    "image": "/images/projects/ai4ad.jpg",
+    "description": "Predicting mild cognitive impairment from plasma proteomics.",
+    "url": "https://raw.githubusercontent.com/McGill-AI-Lab/AI4AD/main/README.md"
+  },
+  {
+    "clickable": true,
+    "title": "Age of Acquisition",
+    "date": "Published",
+    "image": "/images/projects/aoa.jpg",
     "description": "",
     "url": "https://raw.githubusercontent.com/McGill-AI-Lab/age-of-acquisition/main/README.md"
   },
   {
     "clickable": true,
     "title": "MedMNIST Semi-Supervised Learning",
-    "date": "In Progress",
+    "date": "Published",
     "image": "/images/projects/ssl.png",
     "description": "edical datasets.",
     "url": "https://raw.githubusercontent.com/dk1028/medmnist-ssl/main/README.md"
@@ -26,7 +34,7 @@
   {
     "clickable": true,
     "title": "News Bias Model",
-    "date": "Backlog",
+    "date": "Archived",
     "image": "/images/projects/news-bias.png",
     "description": "",
     "url": "https://raw.githubusercontent.com/McGill-AI-Lab/news-bias-w2v/refs/heads/main/README.md"
@@ -34,7 +42,7 @@
   {
     "clickable": true,
     "title": "Neural decoding of Dreams",
-    "date": "Nov 1, 2024",
+    "date": "Archived",
     "image": "/images/projects/brain_scan.png",
     "description": "",
     "url": "https://raw.githubusercontent.com/emirusahin/neural-decoding-of-dreams/refs/heads/main/README.md"
@@ -42,7 +50,7 @@
   {
     "clickable": true,
     "title": "Generating Skyscrapers with VAEs",
-    "date": "Backlog",
+    "date": "Archived",
     "image": "/images/projects/skyscrapers.png",
     "description": "",
     "url": "https://raw.githubusercontent.com/McGill-AI-Lab/Tokyo-PointCloud-PointNetpp-VAE/refs/heads/main/README.md"
@@ -50,7 +58,7 @@
   {
     "clickable": true,
     "title": "Reinforcement Learning for Board Games",
-    "date": "Backlog",
+    "date": "Archived",
     "image": "/images/projects/catan.png",
     "description": "",
     "url": "https://raw.githubusercontent.com/epicgamer17/rl-research/refs/heads/main/readme1.ipynb"

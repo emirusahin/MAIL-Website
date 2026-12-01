@@ -5,7 +5,7 @@ import React from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw'; // For HTML in Markdown
-import { convertTitleToSlug } from '../../../components/helpers';
+import { convertTitleToSlug, githubRepoFromRawUrl } from '../../../components/helpers';
 import pdf2md from '@opendocsg/pdf2md';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { oneDark } from 'react-syntax-highlighter/dist/esm/styles/prism';
@@ -17,6 +17,7 @@ export default async function ProjectPage({ params }) {
   const { projectID } = await params;
   const projectDetails = await getProjectDetails(projectID);
   const content = await createContent(projectDetails.url);
+  const repoUrl = githubRepoFromRawUrl(projectDetails.url);
 
   return (
     <div className="min-h-screen py-4">
@@ -25,7 +26,14 @@ export default async function ProjectPage({ params }) {
           {projectDetails.title}
         </div>
         <h2 className="text-xl text-gray-600 text-center mt-2">{projectDetails.date}</h2>
-        <div className="px-4 sm:px-12 lg:px-36 mt-8 prose max-w-none text-justify">{content}</div>
+        <div className="px-4 sm:px-12 lg:px-36 mt-8">
+          <div className="prose max-w-none text-justify">{content}</div>
+          {repoUrl && (
+            <p className="mt-12 mb-8 text-left text-base text-gray-800">
+              See the original project on <a href={repoUrl} className="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">GitHub</a>.
+            </p>
+          )}
+        </div>
       </div>
     </div>
   );
@@ -105,12 +113,13 @@ const markdownComponents = {
       <code className="bg-gray-100 rounded px-1" {...props}>{children}</code>
     );
   },
+  img: ({ src, alt, ...props }) => (
+    <img src={src} alt={alt || ""} className="max-w-full h-auto my-4" {...props} />
+  ),
   video: ({ src }) => {
     if (!src) return null;
     return (
-      <video controls className="max-w-full my-4 rounded">
-        <source src={src} />
-      </video>
+      <video controls src={src} className="max-w-full my-4 rounded" />
     );
   },
 };
@@ -181,10 +190,75 @@ export const getNotebookContent = async (url) => {
   );
 };
 
+function resolveReadmeUrl(assetUrl, readmeUrl) {
+  const value = assetUrl.trim();
+  if (!value || /^(https?:|data:|blob:|mailto:|#|\/\/)/i.test(value)) return assetUrl;
+  return new URL(value, readmeUrl).href;
+}
+
+function rewriteSrcset(srcset, readmeUrl) {
+  return srcset
+    .split(",")
+    .map((part) => {
+      const bits = part.trim().split(/\s+/);
+      if (!bits[0]) return part;
+      bits[0] = resolveReadmeUrl(bits[0], readmeUrl);
+      return bits.join(" ");
+    })
+    .join(", ");
+}
+
+async function attachmentKind(url) {
+  try {
+    const res = await fetch(url, { headers: { Range: "bytes=0-15" } });
+    if (!res.ok && res.status !== 206) return null;
+    const type = (res.headers.get("content-type") || "").toLowerCase();
+    if (type.startsWith("video/")) return "video";
+    if (type.startsWith("image/")) return "image";
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+async function embedStandaloneGithubMedia(markdown) {
+  const lines = markdown.split("\n");
+  const converted = await Promise.all(lines.map(async (line) => {
+    const match = line.match(/^\s*(https:\/\/github\.com\/user-attachments\/assets\/[a-zA-Z0-9-]+)\s*$/);
+    if (!match) return line;
+    const kind = await attachmentKind(match[1]);
+    if (kind === "video") return `<video src="${match[1]}" controls></video>`;
+    if (kind === "image") return `![figure](${match[1]})`;
+    return line;
+  }));
+  return converted.join("\n");
+}
+
+function rewriteReadmeAssets(markdown, readmeUrl) {
+  return markdown
+    .replace(/(\ssrc\s*=\s*["'])([^"']+)(["'])/gi, (_, prefix, url, suffix) => (
+      prefix + resolveReadmeUrl(url, readmeUrl) + suffix
+    ))
+    .replace(/(\ssrcset\s*=\s*["'])([^"']+)(["'])/gi, (_, prefix, url, suffix) => (
+      prefix + rewriteSrcset(url, readmeUrl) + suffix
+    ))
+    .replace(/(!\[[^\]]*\]\()([^)\s]+)([^)]*\))/g, (_, prefix, url, suffix) => (
+      prefix + resolveReadmeUrl(url, readmeUrl) + suffix
+    ));
+}
+
+function removeRedundantRepoLine(markdown, url) {
+  if (!url.includes("news-bias-w2v")) return markdown;
+  return markdown.replace(/^\s*Github repository:\s*https?:\/\/\S+\s*\n?/im, "");
+}
+
 const getMDContent = async (url) => {
   const mdContent = await getTextContent(url);
-  // Remove empty video tags
-  const cleanedContent = mdContent.replace(/<video[^>]*><\/video>/g, '');
+  // Drop placeholder video tags, show lone GitHub media, and resolve repo-relative images
+  const withoutRepoLine = removeRedundantRepoLine(mdContent, url);
+  const withoutEmptyVideos = withoutRepoLine.replace(/<video[^>]*><\/video>/g, "");
+  const withMedia = await embedStandaloneGithubMedia(withoutEmptyVideos);
+  const cleanedContent = rewriteReadmeAssets(withMedia, url);
   
   return (
     <ReactMarkdown
