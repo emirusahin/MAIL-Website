@@ -15,7 +15,7 @@ export default function ProjectGrid() {
     return (
         <>
             <div
-                className="flex flex-wrap items-center gap-x-5 gap-y-2 pl-8"
+                className="flex flex-wrap items-center gap-x-5 gap-y-2"
                 role="group"
                 aria-label="Filter projects"
             >
@@ -37,28 +37,22 @@ export default function ProjectGrid() {
                 })}
             </div>
 
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+            <div className="mt-6 w-full">
                 {projects.length === 0 ? (
-                    <p className="pl-4 py-8 font-Inter text-black/60">No projects in this group.</p>
+                    <p className="py-8 font-Inter text-black/60">No projects in this group.</p>
                 ) : (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 gap-2">
+                    <div className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
                         {projects.map((project, idx) => (
-                            <div
+                            <ProjectItem
                                 key={project.title.replace(/\s+/g, "-").toLowerCase()}
-                                className="col-span-1"
-                            >
-                                <div className="bg-transparent rounded-lg overflow-hidden transition p-2 h-full flex flex-col">
-                                    <div className="flex-1 flex flex-col justify-between text-sm sm:text-base">
-                                        <ProjectItem
-                                            title={project.title}
-                                            date={project.date}
-                                            image={project.image}
-                                            clickable={project.clickable}
-                                            index={idx}
-                                        />
-                                    </div>
-                                </div>
-                            </div>
+                                title={project.title}
+                                date={project.date}
+                                image={project.image}
+                                clickable={project.clickable}
+                                index={idx}
+                                muted={filter === "All" && project.date === "Archived"}
+                                showStatus={filter === "All"}
+                            />
                         ))}
                     </div>
                 )}

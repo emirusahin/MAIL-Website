@@ -22,7 +22,7 @@ export default function TypedText() {
     }, []);
 
     return (
-        <div className="text-4xl font-bold tracking-tight text-black leading-tight text-center p-0 pb-4 hvr-grow-rotate text-2xl sm:text-4xl md:text-6xl lg:text-8xl">
+        <div className="font-bold tracking-tight text-black leading-tight text-center p-0 pb-4 hvr-grow-rotate text-[2.3625rem] md:text-[3.9375rem] lg:text-[6.3rem]">
             <span ref={el} />
         </div>
     );

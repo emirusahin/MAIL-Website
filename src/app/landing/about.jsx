@@ -15,7 +15,7 @@ export default function About(){
 
 
     return (
-        <div className={`text-black text-md ${animation} hidden sm:block whitespace-pre-line`}>
+        <div className={`text-black text-[1.05rem] ${animation} hidden sm:block whitespace-pre-line`}>
             {text.split('mcgillailab@gmail.com').map((part, index, array) => {
                 if (index === array.length - 1) {
                     return part;
