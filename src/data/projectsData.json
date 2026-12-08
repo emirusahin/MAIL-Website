@@ -17,6 +17,30 @@
   },
   {
     "clickable": true,
+    "title": "AI and Robot Ownership",
+    "date": "In Progress",
+    "image": "/images/projects/robot-ownership.jpg",
+    "description": "Economic equilibria of car-style licensing and ownership for AI and robots.",
+    "url": "https://raw.githubusercontent.com/McGill-AI-Lab/AI-Robot_Ownership/main/README.md"
+  },
+  {
+    "clickable": true,
+    "title": "Generalizable VLA",
+    "date": "In Progress",
+    "image": "/images/projects/generalizable-vla.jpg",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/McGill-AI-Lab/generalizable-vla/main/README.md"
+  },
+  {
+    "clickable": true,
+    "title": "Denoising Dynamics",
+    "date": "In Progress",
+    "image": "/images/projects/denoising-dynamics.jpg",
+    "description": "How linguistic structure emerges as diffusion language models turn noise into text.",
+    "url": "https://raw.githubusercontent.com/McGill-AI-Lab/denoising-dynamics/main/README.md"
+  },
+  {
+    "clickable": true,
     "title": "Age of Acquisition",
     "date": "Published",
     "image": "/images/projects/aoa.jpg",
